@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form & AJAX/JSON</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f6ff;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2563eb;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #2563eb;
+            outline: none;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #success {
+            color: green;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        #apiData {
+            margin-top: 15px;
+        }
+
+        .user-card {
+            background: #f8fafc;
+            border-left: 4px solid #2563eb;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+        }
+
+        .user-card h3 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Contact Form & AJAX/JSON</h1>
+
+    <form id="contactForm">
+
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+            <div id="nameError" class="error"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="text" id="email" placeholder="Enter your email">
+            <div id="emailError" class="error"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Enter your message"></textarea>
+            <div id="messageError" class="error"></div>
+        </div>
+
+        <button type="submit">Submit</button>
+
+        <p id="success"></p>
+
+    </form>
+
+
+    <h2>Submitted Data</h2>
+
+    <button type="button" onclick="fetchData()">
+        Fetch Data
+    </button>
+
+    <div id="apiData"></div>
+
+</div>
+
+
+<script>
+
+    // Array to store ALL submitted form data
+    let submittedData = [];
+
+
+    // Form validation and submission
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let name = document.getElementById("name").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let message = document.getElementById("message").value.trim();
+
+        let valid = true;
+
+        document.getElementById("nameError").innerHTML = "";
+        document.getElementById("emailError").innerHTML = "";
+        document.getElementById("messageError").innerHTML = "";
+        document.getElementById("success").innerHTML = "";
+
+
+        // Name validation
+        if (name === "") {
+            document.getElementById("nameError").innerHTML =
+                "Name is required.";
+            valid = false;
+        }
+
+
+        // Email validation
+        let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+        if (email === "") {
+            document.getElementById("emailError").innerHTML =
+                "Email is required.";
+            valid = false;
+        }
+        else if (!email.match(emailPattern)) {
+            document.getElementById("emailError").innerHTML =
+                "Please enter a valid email address.";
+            valid = false;
+        }
+
+
+        // Message validation
+        if (message === "") {
+            document.getElementById("messageError").innerHTML =
+                "Message is required.";
+            valid = false;
+        }
+        else if (message.length < 10) {
+            document.getElementById("messageError").innerHTML =
+                "Message must contain at least 10 characters.";
+            valid = false;
+        }
+
+
+        // Store the form data
+        if (valid) {
+
+            let formData = {
+                name: name,
+                email: email,
+                message: message
+            };
+
+            // Add new data to the array
+            submittedData.push(formData);
+
+            document.getElementById("success").innerHTML =
+                "Data submitted successfully!";
+
+            // Clear the form
+            document.getElementById("contactForm").reset();
+        }
+
+    });
+
+
+    // Fetch ALL submitted data
+    function fetchData() {
+
+        let apiData = document.getElementById("apiData");
+
+        if (submittedData.length === 0) {
+
+            apiData.innerHTML =
+                "<p class='error'>No data has been submitted yet.</p>";
+
+            return;
+        }
+
+
+        // Convert array to JSON
+        let jsonData = JSON.stringify(submittedData);
+
+        // Convert JSON back to JavaScript object
+        let data = JSON.parse(jsonData);
+
+
+        let output = "";
+
+        // Display ALL submitted records
+        data.forEach(function(user, index) {
+
+            output += `
+                <div class="user-card">
+
+                    <h3>Submission ${index + 1}</h3>
+
+                    <strong>Name:</strong>
+                    ${user.name}
+                    <br><br>
+
+                    <strong>Email:</strong>
+                    ${user.email}
+                    <br><br>
+
+                    <strong>Message:</strong>
+                    ${user.message}
+
+                </div>
+            `;
+
+        });
+
+
+        apiData.innerHTML = output;
+    }
+
+</script>
+
+</body>
+</html>

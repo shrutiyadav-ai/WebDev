@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Current Date and Time</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f7;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        .container {
+            width: 450px;
+            max-width: 90%;
+            margin: auto;
+            padding: 30px;
+            background-color: white;
+            border: 2px solid #333;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #1e3a8a;
+        }
+
+        #dateTime {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #e8f0fe;
+            border-radius: 8px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #222;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Current Date and Time</h1>
+
+        <div id="dateTime"></div>
+
+    </div>
+
+
+    <script>
+
+        function displayDateTime() {
+
+            // Create Date object
+            let currentDate = new Date();
+
+            // Get date components
+            let day = String(currentDate.getDate()).padStart(2, "0");
+
+            let month = String(
+                currentDate.getMonth() + 1
+            ).padStart(2, "0");
+
+            let year = currentDate.getFullYear();
+
+
+            // Get time components
+            let hours = String(
+                currentDate.getHours()
+            ).padStart(2, "0");
+
+            let minutes = String(
+                currentDate.getMinutes()
+            ).padStart(2, "0");
+
+            let seconds = String(
+                currentDate.getSeconds()
+            ).padStart(2, "0");
+
+
+            // Create date and time string
+            let dateTime =
+                day + "/" +
+                month + "/" +
+                year +
+                " | " +
+                hours + ":" +
+                minutes + ":" +
+                seconds;
+
+
+            // Display on webpage
+            document.getElementById("dateTime").innerHTML =
+                dateTime;
+        }
+
+
+        // Display immediately
+        displayDateTime();
+
+
+        // Update every second
+        setInterval(displayDateTime, 1000);
+
+    </script>
+
+</body>
+</html>

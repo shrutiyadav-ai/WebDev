@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Form Validation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f7;
+            padding: 40px;
+        }
+
+        .container {
+            width: 400px;
+            max-width: 90%;
+            margin: auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e3a8a;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            border-color: #1e3a8a;
+            outline: none;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #1e3a8a;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #172554;
+        }
+
+        #success {
+            color: green;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Registration Form</h1>
+
+        <form id="registrationForm">
+
+            <!-- Name -->
+            <div class="form-group">
+                <label for="name">Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your name"
+                >
+
+                <div id="nameError" class="error"></div>
+            </div>
+
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Email</label>
+
+                <input
+                    type="text"
+                    id="email"
+                    placeholder="Enter your email"
+                >
+
+                <div id="emailError" class="error"></div>
+            </div>
+
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                >
+
+                <div id="passwordError" class="error"></div>
+            </div>
+
+
+            <!-- Mobile -->
+            <div class="form-group">
+                <label for="mobile">Mobile Number</label>
+
+                <input
+                    type="text"
+                    id="mobile"
+                    placeholder="Enter 10-digit mobile number"
+                >
+
+                <div id="mobileError" class="error"></div>
+            </div>
+
+
+            <button type="submit">
+                Register
+            </button>
+
+            <div id="success"></div>
+
+        </form>
+
+    </div>
+
+
+    <script>
+
+        document
+            .getElementById("registrationForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+
+                // Get values
+                let name =
+                    document.getElementById("name").value.trim();
+
+                let email =
+                    document.getElementById("email").value.trim();
+
+                let password =
+                    document.getElementById("password").value;
+
+                let mobile =
+                    document.getElementById("mobile").value.trim();
+
+
+                // Error elements
+                let nameError =
+                    document.getElementById("nameError");
+
+                let emailError =
+                    document.getElementById("emailError");
+
+                let passwordError =
+                    document.getElementById("passwordError");
+
+                let mobileError =
+                    document.getElementById("mobileError");
+
+                let success =
+                    document.getElementById("success");
+
+
+                // Clear previous messages
+                nameError.textContent = "";
+                emailError.textContent = "";
+                passwordError.textContent = "";
+                mobileError.textContent = "";
+                success.textContent = "";
+
+
+                let valid = true;
+
+
+                // Name validation
+                if (name === "") {
+
+                    nameError.textContent =
+                        "Name is required.";
+
+                    valid = false;
+
+                } else if (!/^[A-Za-z ]+$/.test(name)) {
+
+                    nameError.textContent =
+                        "Name should contain only letters.";
+
+                    valid = false;
+                }
+
+
+                // Email validation
+                let emailPattern =
+                    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (email === "") {
+
+                    emailError.textContent =
+                        "Email is required.";
+
+                    valid = false;
+
+                } else if (!emailPattern.test(email)) {
+
+                    emailError.textContent =
+                        "Enter a valid email address.";
+
+                    valid = false;
+                }
+
+
+                // Password validation
+                if (password === "") {
+
+                    passwordError.textContent =
+                        "Password is required.";
+
+                    valid = false;
+
+                } else if (password.length < 8) {
+
+                    passwordError.textContent =
+                        "Password must contain at least 8 characters.";
+
+                    valid = false;
+                }
+
+
+                // Mobile number validation
+                if (mobile === "") {
+
+                    mobileError.textContent =
+                        "Mobile number is required.";
+
+                    valid = false;
+
+                } else if (!/^[0-9]{10}$/.test(mobile)) {
+
+                    mobileError.textContent =
+                        "Mobile number must contain exactly 10 digits.";
+
+                    valid = false;
+                }
+
+
+                // Successful submission
+                if (valid) {
+
+                    success.textContent =
+                        "Registration successful!";
+
+                    document
+                        .getElementById("registrationForm")
+                        .reset();
+                }
+
+            });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI World - The Future is Here</title>
+    
+    <!-- Google Fonts for Futuristic Look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           CSS VARIABLES
+           ========================================= */
+        :root {
+            --bg-black: #05070a;
+            --bg-dark-blue: #0b1320;
+            --bg-gradient: linear-gradient(135deg, #05070a 0%, #0b1320 100%);
+            --cyan: #00f0ff;
+            --cyan-hover: #00c3cc;
+            --text-white: #ffffff;
+            --text-light: #a0aec0;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(0, 240, 255, 0.2);
+            --font-main: 'Inter', sans-serif;
+            --font-display: 'Orbitron', sans-serif;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        /* =========================================
+           GLOBAL RESETS & TYPOGRAPHY
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-black);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-display);
+            color: var(--text-white);
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+        }
+
+        h2 span {
+            color: var(--cyan);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* =========================================
+           BUTTONS
+           ========================================= */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            font-family: var(--font-display);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--cyan);
+            color: var(--bg-black);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--cyan);
+            border-color: var(--cyan);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--cyan);
+            border-color: var(--cyan);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--cyan);
+            color: var(--bg-black);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+        }
+
+        /* =========================================
+           NAVIGATION BAR
+           ========================================= */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(5, 7, 10, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-white);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto; /* Allows scrolling on mobile */
+            white-space: nowrap;
+        }
+
+        .nav-links::-webkit-scrollbar {
+            display: none; /* Hides scrollbar for clean look */
+        }
+
+        .nav-links li a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .nav-links li a:hover {
+            color: var(--cyan);
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+        }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, var(--bg-dark-blue) 0%, var(--bg-black) 100%);
+            padding-top: 5rem; /* Account for navbar */
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--text-white), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        /* =========================================
+           ABOUT AI SECTION
+           ========================================= */
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 15px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .about-item h3 {
+            color: var(--cyan);
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 0.5rem;
+        }
+
+        /* =========================================
+           FEATURES (CSS GRID)
+           ========================================= */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--bg-gradient);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid var(--card-border);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 240, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: 0.5s;
+        }
+
+        .feature-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 240, 255, 0.15);
+            border-color: var(--cyan);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* =========================================
+           APPLICATIONS (FLEXBOX)
+           ========================================= */
+        .apps-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .app-card {
+            flex: 1 1 calc(25% - 1.5rem);
+            min-width: 250px;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        .app-card:hover {
+            background: rgba(0, 240, 255, 0.05);
+            border: 1px solid var(--cyan);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+
+        .app-card h4 {
+            margin-bottom: 0;
+            color: var(--text-white);
+        }
+
+        /* =========================================
+           ADVANTAGES & DISADVANTAGES
+           ========================================= */
+        .pros-cons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .pc-card {
+            padding: 1.5rem;
+            border-radius: 8px;
+            background: #0a111a;
+            border-left: 4px solid;
+            transition: var(--transition);
+        }
+
+        .pc-card:hover {
+            transform: scale(1.02);
+        }
+
+        .adv-card {
+            border-left-color: #00ffaa;
+        }
+        
+        .adv-card h4 {
+            color: #00ffaa;
+        }
+
+        .dis-card {
+            border-left-color: #ff3366;
+        }
+
+        .dis-card h4 {
+            color: #ff3366;
+        }
+
+        /* =========================================
+           COMPARISON TABLE
+           ========================================= */
+        .table-container {
+            overflow-x: auto;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid var(--card-border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 1.2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        th {
+            font-family: var(--font-display);
+            color: var(--cyan);
+            font-size: 1.1rem;
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        tr:hover td {
+            background: rgba(255,255,255,0.02);
+            color: var(--text-white);
+        }
+
+        /* =========================================
+           TIMELINE
+           ========================================= */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: var(--cyan);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+            box-shadow: 0 0 10px var(--cyan);
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--bg-black);
+            border: 4px solid var(--cyan);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 10px var(--cyan);
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+
+        .left::after { right: -10px; }
+        .right::after { left: -10px; }
+
+        .timeline-content {
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            box-shadow: 0 5px 15px rgba(0, 240, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .timeline-date {
+            font-family: var(--font-display);
+            color: var(--cyan);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* =========================================
+           STATISTICS
+           ========================================= */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-card {
+            padding: 3rem 1.5rem;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, transparent 70%);
+            border: 1px dashed var(--card-border);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            aspect-ratio: 1/1;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.1) inset;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: var(--cyan);
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        /* =========================================
+           FUTURE SECTION
+           ========================================= */
+        .future-content {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><path d="M0 0l100 100M100 0L0 100" stroke="%2300f0ff" stroke-width="2"/></svg>');
+            padding: 3rem;
+            border-radius: 15px;
+            border: 1px solid var(--card-border);
+        }
+
+        .future-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .future-list li {
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .future-list li::before {
+            content: '➔';
+            position: absolute;
+            left: 0;
+            color: var(--cyan);
+            font-family: var(--font-display);
+        }
+
+        /* =========================================
+           FAQ SECTION
+           ========================================= */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            border-color: var(--cyan);
+        }
+
+        .faq-question {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            color: var(--text-white);
+            margin-bottom: 0.5rem;
+        }
+
+        /* =========================================
+           CONTACT FORM
+           ========================================= */
+        .contact-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 15px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            color: var(--cyan);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 5px;
+            color: var(--text-white);
+            font-family: var(--font-main);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--cyan);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer {
+            background: #030507;
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid var(--card-border);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            color: var(--cyan);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--cyan);
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .social-icons span {
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .social-icons span:hover {
+            transform: translateY(-5px) scale(1.2);
+            text-shadow: 0 0 10px var(--cyan);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+        }
+
+        /* =========================================
+           MEDIA QUERIES (RESPONSIVENESS)
+           ========================================= */
+        
+        /* Tablet & Small Desktop */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 3rem; }
+            section { padding: 4rem 1.5rem; }
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item::after { left: 21px; }
+            .left::after, .right::after { left: 21px; }
+            .right { left: 0; }
+        }
+
+        /* Tablet Portrait & Mobile Landscape */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            h2 { font-size: 2rem; }
+            .nav-links {
+                padding-bottom: 10px;
+            }
+            .stat-card {
+                aspect-ratio: auto;
+                border-radius: 15px;
+                padding: 2rem;
+            }
+        }
+
+        /* Mobile Phones */
+        @media (max-width: 480px) {
+            nav { flex-direction: column; gap: 1rem; }
+            .nav-links { width: 100%; justify-content: flex-start; }
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1rem; }
+            .hero-buttons { flex-direction: column; gap: 1rem; width: 100%; padding: 0 2rem; }
+            .btn { width: 100%; text-align: center; }
+            section { padding: 3rem 1rem; }
+            .about-content { padding: 1.5rem; }
+            th, td { padding: 0.8rem; font-size: 0.9rem; }
+            .contact-wrapper { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. NAVIGATION BAR -->
+    <header>
+        <nav>
+            <div class="logo">
+                🧠 <span>AI</span> World
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About AI</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#applications">Applications</a></li>
+                <li><a href="#advantages">Advantages</a></li>
+                <li><a href="#disadvantages">Disadvantages</a></li>
+                <li><a href="#future">Future</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 2. HERO SECTION -->
+        <section id="home" class="hero">
+            <h1>Artificial Intelligence<br>The Future is Here</h1>
+            <p>Empowering humanity with intelligent machines, transforming industries, and shaping a smarter, faster, and more connected world.</p>
+            <div class="hero-buttons">
+                <a href="#about" class="btn btn-primary">Learn More</a>
+                <a href="#features" class="btn btn-outline">Explore AI</a>
+            </div>
+        </section>
+
+        <!-- 3. ABOUT AI -->
+        <section id="about">
+            <h2><span>About</span> Artificial Intelligence</h2>
+            <div class="about-content">
+                <div class="about-grid">
+                    <div class="about-item">
+                        <h3>What is AI?</h3>
+                        <p>Artificial Intelligence (AI) refers to the simulation of human intelligence in machines programmed to think, learn, and problem-solve like humans. It encompasses systems capable of performing tasks that typically require human cognition.</p>
+                    </div>
+                    <div class="about-item">
+                        <h3>Brief History</h3>
+                        <p>Coined in 1956 at Dartmouth College, AI has evolved from simple rule-based algorithms to complex neural networks. Today, thanks to massive computing power and big data, AI has achieved unprecedented milestones.</p>
+                    </div>
+                    <div class="about-item">
+                        <h3>Why is it Important?</h3>
+                        <p>AI automates repetitive tasks, enhances data analysis, and creates personalized experiences. It drives innovation in medicine, science, and engineering, acting as a catalyst for the Fourth Industrial Revolution.</p>
+                    </div>
+                    <div class="about-item">
+                        <h3>Changing the World</h3>
+                        <p>From smart assistants to autonomous vehicles and predictive healthcare, AI is fundamentally altering how we live, work, and interact with our environment, making systems more efficient and resilient.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. AI FEATURES -->
+        <section id="features">
+            <h2>Core <span>Features</span></h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Machine Learning</h3>
+                    <p>Algorithms that allow computers to learn from and make predictions or decisions based on massive datasets without explicit programming.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Deep Learning</h3>
+                    <p>A subset of ML based on artificial neural networks that mimics the human brain to process data and create patterns for decision making.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Natural Language Processing</h3>
+                    <p>Enables machines to understand, interpret, and generate human language in a valuable and meaningful way.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👁️</div>
+                    <h3>Computer Vision</h3>
+                    <p>Trains computers to interpret and understand the visual world, identifying objects, faces, and scenes from digital images or videos.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3>Robotics</h3>
+                    <p>Integration of AI into physical machines, allowing them to perform complex, automated physical tasks in dynamic environments.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">☁️</div>
+                    <h3>Cloud AI</h3>
+                    <p>Delivering AI tools and algorithms via cloud computing environments, making advanced intelligence accessible and scalable.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. AI APPLICATIONS -->
+        <section id="applications">
+            <h2>AI <span>Applications</span></h2>
+            <div class="apps-container">
+                <div class="app-card">
+                    <h4>🏥 Healthcare</h4>
+                    <p>Medical imaging, drug discovery, and personalized patient care.</p>
+                </div>
+                <div class="app-card">
+                    <h4>🎓 Education</h4>
+                    <p>Smart content, adaptive learning platforms, and virtual tutors.</p>
+                </div>
+                <div class="app-card">
+                    <h4>💰 Finance</h4>
+                    <p>Algorithmic trading, fraud detection, and credit scoring.</p>
+                </div>
+                <div class="app-card">
+                    <h4>🌾 Agriculture</h4>
+                    <p>Crop monitoring, predictive analytics, and automated harvesting.</p>
+                </div>
+                <div class="app-card">
+                    <h4>🚗 Transportation</h4>
+                    <p>Self-driving cars, traffic management, and route optimization.</p>
+                </div>
+                <div class="app-card">
+                    <h4>🔒 Cyber Security</h4>
+                    <p>Threat detection, pattern recognition, and vulnerability management.</p>
+                </div>
+                <div class="app-card">
+                    <h4>🎬 Entertainment</h4>
+                    <p>Content recommendation, AI-generated art, and video game NPCs.</p>
+                </div>
+                <div class="app-card">
+                    <h4>🏙️ Smart Cities</h4>
+                    <p>Energy management, smart grids, and public safety monitoring.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ADVANTAGES OF AI -->
+        <section id="advantages">
+            <h2><span>Advantages</span> of AI</h2>
+            <div class="pros-cons-grid">
+                <div class="pc-card adv-card">
+                    <h4>⚡ Faster Decision Making</h4>
+                    <p>AI processes information and makes data-driven decisions faster than humans.</p>
+                </div>
+                <div class="pc-card adv-card">
+                    <h4>⚙️ Automation</h4>
+                    <p>Automates tedious and repetitive tasks without fatigue.</p>
+                </div>
+                <div class="pc-card adv-card">
+                    <h4>🕒 24/7 Availability</h4>
+                    <p>Machines don't require sleep, enabling constant productivity.</p>
+                </div>
+                <div class="pc-card adv-card">
+                    <h4>🎯 Reduced Human Error</h4>
+                    <p>High precision algorithms drastically reduce the margin of error.</p>
+                </div>
+                <div class="pc-card adv-card">
+                    <h4>📊 Better Data Analysis</h4>
+                    <p>Can analyze complex, multidimensional datasets effortlessly.</p>
+                </div>
+                <div class="pc-card adv-card">
+                    <h4>📈 Increased Productivity</h4>
+                    <p>Streamlines workflows and optimizes resource allocation.</p>
+                </div>
+                <div class="pc-card adv-card">
+                    <h4>🩺 Medical Diagnosis</h4>
+                    <p>Early detection of diseases using advanced pattern recognition.</p>
+                </div>
+                <div class="pc-card adv-card">
+                    <h4>🧑‍🏫 Personalized Learning</h4>
+                    <p>Adapts educational content to individual student pacing and style.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. DISADVANTAGES OF AI -->
+        <section id="disadvantages">
+            <h2><span>Disadvantages</span> of AI</h2>
+            <div class="pros-cons-grid">
+                <div class="pc-card dis-card">
+                    <h4>📉 Job Displacement</h4>
+                    <p>Automation threatens manual and repetitive employment sectors.</p>
+                </div>
+                <div class="pc-card dis-card">
+                    <h4>🕵️ Privacy Issues</h4>
+                    <p>Mass data collection poses severe risks to personal privacy.</p>
+                </div>
+                <div class="pc-card dis-card">
+                    <h4>💸 High Cost</h4>
+                    <p>Implementation, maintenance, and hardware are highly expensive.</p>
+                </div>
+                <div class="pc-card dis-card">
+                    <h4>⚖️ Ethical Concerns</h4>
+                    <p>Questions regarding accountability, moral judgment, and rights.</p>
+                </div>
+                <div class="pc-card dis-card">
+                    <h4>🔀 AI Bias</h4>
+                    <p>Models can inherit and amplify human prejudices present in training data.</p>
+                </div>
+                <div class="pc-card dis-card">
+                    <h4>🛡️ Security Risks</h4>
+                    <p>AI systems can be hacked or weaponized by malicious actors.</p>
+                </div>
+                <div class="pc-card dis-card">
+                    <h4>🧟 Over Dependence</h4>
+                    <p>Relying too much on AI may degrade human skills and critical thinking.</p>
+                </div>
+                <div class="pc-card dis-card">
+                    <h4>🎨 Lack of Human Creativity</h4>
+                    <p>AI generates based on existing data; it lacks true original inspiration.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. AI COMPARISON TABLE -->
+        <section id="comparison">
+            <h2>Traditional vs <span>AI</span></h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Traditional Programming</th>
+                            <th>Artificial Intelligence</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Input</strong></td>
+                            <td>Data + Rules (Logic)</td>
+                            <td>Data + Answers (Training)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Output</strong></td>
+                            <td>Answers</td>
+                            <td>Rules (Model/Algorithm)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Adaptability</strong></td>
+                            <td>Static, requires manual updates</td>
+                            <td>Dynamic, learns and adapts over time</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Problem Solving</strong></td>
+                            <td>Follows exact step-by-step instructions</td>
+                            <td>Uses probability and patterns</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Complexity</strong></td>
+                            <td>Fails when rules become too complex</td>
+                            <td>Excels at handling highly complex datasets</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 9. AI TIMELINE -->
+        <section id="timeline">
+            <h2>Evolution of <span>AI</span></h2>
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1950</div>
+                        <h4>Alan Turing</h4>
+                        <p>Introduces the Turing Test to determine if a machine can demonstrate human intelligence.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1956</div>
+                        <h4>Birth of AI</h4>
+                        <p>The term "Artificial Intelligence" is officially coined at the Dartmouth Conference.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1997</div>
+                        <h4>IBM Deep Blue</h4>
+                        <p>IBM's supercomputer defeats world chess champion Garry Kasparov, a major milestone.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2011</div>
+                        <h4>Siri Integration</h4>
+                        <p>Apple integrates Siri, bringing AI-powered voice assistants to the mainstream consumer market.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2022</div>
+                        <h4>ChatGPT</h4>
+                        <p>OpenAI releases ChatGPT, revolutionizing generative AI and natural language interaction globally.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2025</div>
+                        <h4>Modern Generative AI</h4>
+                        <p>AI models achieve multimodal capabilities, generating text, video, and code natively with high precision.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. AI STATISTICS -->
+        <section id="statistics">
+            <h2>Impact in <span>Numbers</span></h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">98%</div>
+                    <p>Automation Potential in data processing roles.</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">85%</div>
+                    <p>Business Adoption rate of AI technologies by 2026.</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">70%</div>
+                    <p>Healthcare practitioners utilizing AI assistance.</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">60%</div>
+                    <p>Educational institutions adopting AI tools globally.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. FUTURE OF AI -->
+        <section id="future">
+            <h2>The <span>Future</span> of AI</h2>
+            <div class="future-content">
+                <p>The next decade will see Artificial Intelligence transition from tools we use to partners we collaborate with. The convergence of quantum computing and advanced neural architectures will unlock capabilities we can barely imagine today.</p>
+                
+                <ul class="future-list">
+                    <li><strong>AI in Healthcare:</strong> Hyper-personalized medicine, nanobots for targeted drug delivery, and eradication of genetic diseases.</li>
+                    <li><strong>AI in Education:</strong> Universal access to elite-level, customized tutoring algorithms acting as lifelong learning companions.</li>
+                    <li><strong>AI in Robotics:</strong> Humanoid robots seamlessly integrated into domestic environments and hazardous industrial workflows.</li>
+                    <li><strong>AI in Space Exploration:</strong> Autonomous probes navigating deep space, making split-second decisions millions of miles from Earth.</li>
+                    <li><strong>AI Assistants:</strong> Proactive ambient intelligence predicting our needs before we even articulate them.</li>
+                    <li><strong>Generative AI:</strong> Instant creation of fully playable video games, feature-length movies, and architectural blueprints via prompts.</li>
+                    <li><strong>Self-driving Vehicles:</strong> Level 5 autonomous networks eliminating traffic accidents and redesigning urban infrastructure.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 12. FAQ SECTION -->
+        <section id="faq">
+            <h2>Frequently Asked <span>Questions</span></h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <h4 class="faq-question">What is AI?</h4>
+                    <p>AI is the science of making machines smart, allowing them to perform tasks that would normally require human intelligence, like recognizing speech, making decisions, and translating languages.</p>
+                </div>
+                <div class="faq-item">
+                    <h4 class="faq-question">Is AI safe?</h4>
+                    <p>AI safety depends on how it is designed and deployed. While there are risks such as bias and security vulnerabilities, robust ethical guidelines and safety protocols are constantly being developed.</p>
+                </div>
+                <div class="faq-item">
+                    <h4 class="faq-question">Will AI replace humans?</h4>
+                    <p>AI is more likely to replace specific tasks rather than entire jobs. It will transform the workforce by automating repetitive labor, while creating new roles that require emotional intelligence and creativity.</p>
+                </div>
+                <div class="faq-item">
+                    <h4 class="faq-question">Can AI think like humans?</h4>
+                    <p>Current AI (Narrow AI) simulates human thinking to solve specific problems but lacks true consciousness, self-awareness, or emotional understanding. True human-like thought (AGI) remains theoretical.</p>
+                </div>
+                <div class="faq-item">
+                    <h4 class="faq-question">What are the programming languages used in AI?</h4>
+                    <p>Python is the most popular due to its extensive libraries (TensorFlow, PyTorch). Other prominent languages include R for data analysis, Java, C++, and Lisp or Prolog for legacy AI applications.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 13. CONTACT SECTION -->
+        <section id="contact">
+            <h2><span>Contact</span> Us</h2>
+            <div class="contact-wrapper">
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" class="form-control" placeholder="What is this regarding?" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" class="form-control" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-submit">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- 14. FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo">
+                    🧠 <span>AI</span> World
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">Exploring the frontiers of technology and preparing humanity for a smarter tomorrow.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About AI</a></li>
+                    <li><a href="#applications">Applications</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul class="footer-links">
+                    <li>📍 Sir Padampat Singhania University</li>
+                    <li>📧 shrutiyadav.btech2025@spsu.ac.in</li>
+                    <li>📞 +91 7015892827</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <span title="Twitter/X">🐦</span>
+                    <span title="LinkedIn">💼</span>
+                    <span title="GitHub">🐙</span>
+                    <span title="Discord">💬</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AI World. All Rights Reserved.</p>
+            <p style="margin-top: 0.5rem; color: var(--cyan);">Made by Shruti Yadav using HTML & CSS</p>
+        </div>
+    </footer>
+
+</body>
+</html>
